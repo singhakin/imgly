@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cesdk-render-api
+  labels:
+    app: cesdk-render-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cesdk-render-api
+  template:
+    metadata:
+      labels:
+        app: cesdk-render-api
+    spec:
+      containers:
+        - name: api
+          image: gcr.io/YOUR_GCP_PROJECT/cesdk-render-api:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: cesdk-render-config
+            - secretRef:
+                name: cesdk-render-secrets
+          env:
+            - name: PORT
+              value: "8080"
+        # Optional: Cloud SQL Proxy / Connector sidecar
+        # - name: cloud-sql-proxy
+        #   image: gcr.io/cloudsql-docker/gce-proxy:1.33.14
+        #   args:
+        #     - "/cloud_sql_proxy"
+        #     - "-instances=YOUR_GCP_PROJECT:REGION:INSTANCE=tcp:5432"
+        #   securityContext:
+        #     runAsNonRoot: true

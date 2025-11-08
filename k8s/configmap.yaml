@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cesdk-render-config
+data:
+  GCP_PROJECT_ID: "YOUR_GCP_PROJECT"
+  RENDER_JOBS_TOPIC: "render-jobs"
+  RENDER_JOBS_SUBSCRIPTION: "render-jobs-sub"
+  # DATABASE_URL should typically come from Secret (see below),
+  # but you can put non-sensitive values here for local/dev if needed.

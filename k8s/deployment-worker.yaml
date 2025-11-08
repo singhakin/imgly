@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cesdk-render-worker
+  labels:
+    app: cesdk-render-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cesdk-render-worker
+  template:
+    metadata:
+      labels:
+        app: cesdk-render-worker
+    spec:
+      containers:
+        - name: worker
+          image: gcr.io/YOUR_GCP_PROJECT/cesdk-render-worker:latest
+          envFrom:
+            - configMapRef:
+                name: cesdk-render-config
+            - secretRef:
+                name: cesdk-render-secrets
+        # Optional: Cloud SQL Proxy / Connector sidecar
+        # - name: cloud-sql-proxy
+        #   image: gcr.io/cloudsql-docker/gce-proxy:1.33.14
+        #   args:
+        #     - "/cloud_sql_proxy"
+        #     - "-instances=YOUR_GCP_PROJECT:REGION:INSTANCE=tcp:5432"
+        #   securityContext:
+        #     runAsNonRoot: true

@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "CE.SDK Render Service",
+    "_postman_id": "00000000-0000-0000-0000-000000000000",
+    "description": "Postman collection for CE.SDK render service skeleton.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Submit render job",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"templateId\": \"poster_hero_v1\",\n  \"outputFormat\": \"image/png\",\n  \"targetWidth\": 2000,\n  \"targetHeight\": 2000,\n  \"data\": {\n    \"headline\": \"Hello World\",\n    \"imageUrl\": \"https://example.com/image.jpg\"\n  },\n  \"callbackUrl\": \"https://example.com/render-callback\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/render-jobs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "render-jobs"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get job status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/render-jobs/{{jobId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "render-jobs",
+            "{{jobId}}"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
